@@ -1,13 +1,15 @@
 /**
  * Rivales — scouting de equipos rivales para el simulador de enfrentamientos.
  *
- * Permite registrar rivales (nombre, competición, estilo de juego y fuerzas
- * de ataque/defensa 0-100) y eliminarlos. Estos rivales aparecen luego en la
+ * "Análisis automático" lee las estadísticas de liga de cualquier equipo y
+ * saca fortalezas, debilidades y qué entrenar. "Rivales registrados" guarda
+ * (siempre desde desplegables con equipos reales) o elimina rivales. Estos rivales aparecen luego en la
  * pestaña "Enfrentamiento" de Simulación IA para cruzarlos contra un equipo
  * propio (modelo de Poisson). Los datos viven en la tabla `rivals` (migración
  * 024) y se acceden por el backend.
  */
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { Plus, Shield, Trash2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
@@ -16,7 +18,6 @@ import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/Card';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { ErrorState } from '@/components/ui/ErrorState';
-import { Input } from '@/components/ui/Input';
 import { LoadingOverlay } from '@/components/ui/LoadingOverlay';
 import {
   Select,
@@ -40,10 +41,16 @@ import {
   type Rival,
   type RivalStyle,
 } from '@/lib/backendApi';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/Tabs';
+import { RivalAnalysisPanel } from '@/features/rivalAnalysis/RivalAnalysisPanel';
+import { fetchRivalAnalysis, fetchRivalOptions } from '@/lib/intelligenceApi';
 import { toast } from '@/store/toastStore';
 import { canWrite } from '@/utils/permissions';
 
 type LoadState = 'loading' | 'error' | 'ready';
+
+/** Fuerza a mano, en pasos de 10. 'auto' = la que sale de sus estadísticas de liga. */
+const RATING_STEPS = Array.from({ length: 11 }, (_, i) => String(i * 10));
 
 const STYLE_LABELS: Record<RivalStyle, string> = {
   equilibrado: 'Equilibrado',
@@ -64,16 +71,20 @@ export default function Rivales({ orgId, role }: { orgId: string; role: string |
   const [loadError, setLoadError] = useState<string | null>(null);
 
   // Formulario de alta.
-  const [name, setName] = useState('');
-  const [competition, setCompetition] = useState('');
+  const [teamKey, setTeamKey] = useState('');
   const [style, setStyle] = useState<RivalStyle>('equilibrado');
-  const [attack, setAttack] = useState('');
-  const [defense, setDefense] = useState('');
+  const [attack, setAttack] = useState('auto');
+  const [defense, setDefense] = useState('auto');
 
   const writable = canWrite(role);
+  const registered = useMemo(() => rivals.map((r) => r.name), [rivals]);
+  const options = useQuery({ queryKey: ['intel', 'rivalOptions', orgId], queryFn: () => fetchRivalOptions(orgId) });
+  const available = useMemo(
+    () => (options.data ?? []).filter((o) => !o.is_own && !registered.includes(o.team)),
+    [options.data, registered],
+  );
 
   const load = () => {
-    setState('loading');
     listRivals(orgId)
       .then((data) => {
         setRivals(data);
@@ -89,24 +100,26 @@ export default function Rivales({ orgId, role }: { orgId: string; role: string |
   useEffect(load, [orgId]);
 
   const handleCreate = async () => {
-    if (!name.trim()) {
-      toast({ title: t('rivals.nameRequired', 'El nombre es obligatorio'), variant: 'danger' });
+    const option = available.find((o) => `${o.competition}|${o.season}|${o.team}` === teamKey);
+    if (!option) {
+      toast({ title: t('intel.rival.pickTeam'), variant: 'danger' });
       return;
     }
     setSaving(true);
     try {
+      const suggested =
+        attack === 'auto' || defense === 'auto' ? (await fetchRivalAnalysis(orgId, option)).suggested_ratings : null;
       await createRival(orgId, {
-        name: name.trim(),
-        competition: competition.trim() || null,
+        name: option.team,
+        competition: option.competition,
         play_style: style,
-        attack_rating: attack ? Number(attack) : null,
-        defense_rating: defense ? Number(defense) : null,
+        attack_rating: attack === 'auto' ? (suggested?.attack ?? null) : Number(attack),
+        defense_rating: defense === 'auto' ? (suggested?.defense ?? null) : Number(defense),
       });
       toast({ title: t('rivals.created', 'Rival agregado'), variant: 'success' });
-      setName('');
-      setCompetition('');
-      setAttack('');
-      setDefense('');
+      setTeamKey('');
+      setAttack('auto');
+      setDefense('auto');
       setStyle('equilibrado');
       load();
     } catch (err) {
@@ -146,111 +159,140 @@ export default function Rivales({ orgId, role }: { orgId: string; role: string |
 
   return (
     <div>
-      <div className="mb-6">
+      <div className="mb-5">
         <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight text-foreground">
           <Shield className="size-6 text-ai" aria-hidden="true" />
           {t('rivals.title', 'Rivales')}
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          {t('rivals.subtitle', 'Registra los equipos rivales de tu competición para simular enfrentamientos')}
+          {t('intel.rival.subtitle')}
         </p>
       </div>
 
-      {writable && (
-        <Card className="mb-5">
-          <CardHeader>
-            <div>
-              <CardTitle>{t('rivals.form.title', 'Agregar rival')}</CardTitle>
-              <CardDescription className="mt-1">
-                {t('rivals.form.description', 'Las fuerzas (0-100) son opcionales: si las dejas vacías, se estiman como neutras. El estilo influye en la lectura táctica.')}
-              </CardDescription>
-            </div>
-          </CardHeader>
-          <CardContent className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-6">
-            <div className="lg:col-span-2">
-              <label className="mb-1 block text-xs text-muted-foreground">{t('rivals.form.name', 'Nombre *')}</label>
-              <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="Ej.: Rival FC" />
-            </div>
-            <div>
-              <label className="mb-1 block text-xs text-muted-foreground">{t('rivals.form.competition', 'Competición')}</label>
-              <Input value={competition} onChange={(e) => setCompetition(e.target.value)} placeholder="Liga" />
-            </div>
-            <div>
-              <label className="mb-1 block text-xs text-muted-foreground">{t('rivals.form.style', 'Estilo')}</label>
-              <Select value={style} onValueChange={(v) => setStyle(v as RivalStyle)}>
-                <SelectTrigger><SelectValue /></SelectTrigger>
-                <SelectContent>
-                  {(Object.keys(STYLE_LABELS) as RivalStyle[]).map((s) => (
-                    <SelectItem key={s} value={s}>{STYLE_LABELS[s]}</SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-            <div>
-              <label className="mb-1 block text-xs text-muted-foreground">{t('rivals.form.attack', 'Ataque (0-100)')}</label>
-              <Input type="number" min={0} max={100} value={attack} onChange={(e) => setAttack(e.target.value)} placeholder="—" />
-            </div>
-            <div>
-              <label className="mb-1 block text-xs text-muted-foreground">{t('rivals.form.defense', 'Defensa (0-100)')}</label>
-              <Input type="number" min={0} max={100} value={defense} onChange={(e) => setDefense(e.target.value)} placeholder="—" />
-            </div>
-            <div className="flex items-end sm:col-span-2 lg:col-span-6">
-              <Button variant="primary" isLoading={saving} onClick={handleCreate}>
-                <Plus className="size-4" aria-hidden="true" />
-                {t('rivals.form.add', 'Agregar rival')}
-              </Button>
-            </div>
-          </CardContent>
-        </Card>
-      )}
+      <Tabs defaultValue="analysis">
+        <TabsList>
+          <TabsTrigger value="analysis">{t('intel.rival.tab')}</TabsTrigger>
+          <TabsTrigger value="registered">{t('rivals.list.title', 'Rivales registrados')}</TabsTrigger>
+        </TabsList>
+        <TabsContent value="analysis">
+          <RivalAnalysisPanel orgId={orgId} writable={writable} registered={registered} onRegistered={load} />
+        </TabsContent>
+        <TabsContent value="registered">
+          {writable && (
+            <Card className="mb-5">
+              <CardHeader>
+                <div>
+                  <CardTitle>{t('rivals.form.title', 'Agregar rival')}</CardTitle>
+                  <CardDescription className="mt-1">
+                    {t('intel.rival.formHelp')}
+                  </CardDescription>
+                </div>
+              </CardHeader>
+              <CardContent className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-6">
+                <div className="sm:col-span-2 lg:col-span-3">
+                  <label className="mb-1 block text-xs text-muted-foreground">{t('intel.rival.team')}</label>
+                  <Select value={teamKey} onValueChange={setTeamKey}>
+                    <SelectTrigger aria-label={t('intel.rival.team')}><SelectValue placeholder={t('intel.rival.pickTeam')} /></SelectTrigger>
+                    <SelectContent className="max-h-80">
+                      {available.map((o) => {
+                        const key = `${o.competition}|${o.season}|${o.team}`;
+                        return <SelectItem key={key} value={key}>{o.team} · {o.competition} {o.season}</SelectItem>;
+                      })}
+                    </SelectContent>
+                  </Select>
+                  {options.isError && <p className="mt-1 text-xs text-danger">{options.error.message}</p>}
+                  {options.data && available.length === 0 && <p className="mt-1 text-xs text-muted-foreground">{t('intel.rival.noDataHelp')}</p>}
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs text-muted-foreground">{t('rivals.form.style', 'Estilo')}</label>
+                  <Select value={style} onValueChange={(v) => setStyle(v as RivalStyle)}>
+                    <SelectTrigger><SelectValue /></SelectTrigger>
+                    <SelectContent>
+                      {(Object.keys(STYLE_LABELS) as RivalStyle[]).map((s) => (
+                        <SelectItem key={s} value={s}>{STYLE_LABELS[s]}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs text-muted-foreground">{t('rivals.form.attack', 'Ataque (0-100)')}</label>
+                  <Select value={attack} onValueChange={setAttack}>
+                    <SelectTrigger><SelectValue /></SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="auto">{t('intel.rival.autoRating')}</SelectItem>
+                      {RATING_STEPS.map((v) => <SelectItem key={v} value={v}>{v}</SelectItem>)}
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs text-muted-foreground">{t('rivals.form.defense', 'Defensa (0-100)')}</label>
+                  <Select value={defense} onValueChange={setDefense}>
+                    <SelectTrigger><SelectValue /></SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="auto">{t('intel.rival.autoRating')}</SelectItem>
+                      {RATING_STEPS.map((v) => <SelectItem key={v} value={v}>{v}</SelectItem>)}
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="flex items-end sm:col-span-2 lg:col-span-6">
+                  <Button variant="primary" isLoading={saving} onClick={handleCreate}>
+                    <Plus className="size-4" aria-hidden="true" />
+                    {t('rivals.form.add', 'Agregar rival')}
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          )}
 
-      {state === 'loading' ? (
-        <LoadingOverlay message={t('rivals.loading', 'Cargando rivales…')} />
-      ) : rivals.length === 0 ? (
-        <EmptyState
-          icon={Shield}
-          title={t('rivals.empty.title', 'Sin rivales registrados')}
-          description={t('rivals.empty.description', 'Agrega tu primer rival arriba para poder simular enfrentamientos contra él.')}
-        />
-      ) : (
-        <Card>
-          <CardHeader>
-            <CardTitle>{t('rivals.list.title', 'Rivales registrados')}</CardTitle>
-          </CardHeader>
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>{t('rivals.col.name', 'Rival')}</TableHead>
-                <TableHead>{t('rivals.col.competition', 'Competición')}</TableHead>
-                <TableHead>{t('rivals.col.style', 'Estilo')}</TableHead>
-                <TableHead className="text-right">{t('rivals.col.attack', 'Ataque')}</TableHead>
-                <TableHead className="text-right">{t('rivals.col.defense', 'Defensa')}</TableHead>
-                {writable && <TableHead className="text-right" />}
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {rivals.map((rival) => (
-                <TableRow key={rival.id}>
-                  <TableCell className="font-medium text-foreground">{rival.name}</TableCell>
-                  <TableCell className="text-muted-foreground">{rival.competition ?? '--'}</TableCell>
-                  <TableCell>
-                    <Badge variant="purple">{STYLE_LABELS[rival.play_style] ?? rival.play_style}</Badge>
-                  </TableCell>
-                  <TableCell className="text-right text-muted-foreground">{rival.attack_rating ?? '--'}</TableCell>
-                  <TableCell className="text-right text-muted-foreground">{rival.defense_rating ?? '--'}</TableCell>
-                  {writable && (
-                    <TableCell className="text-right">
-                      <Button variant="ghost" size="icon" onClick={() => handleDelete(rival)} aria-label={t('rivals.delete', 'Eliminar')}>
-                        <Trash2 className="size-4 text-danger" aria-hidden="true" />
-                      </Button>
-                    </TableCell>
-                  )}
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </Card>
-      )}
+          {state === 'loading' ? (
+            <LoadingOverlay message={t('rivals.loading', 'Cargando rivales…')} />
+          ) : rivals.length === 0 ? (
+            <EmptyState
+              icon={Shield}
+              title={t('rivals.empty.title', 'Sin rivales registrados')}
+              description={t('rivals.empty.description', 'Agrega tu primer rival arriba para poder simular enfrentamientos contra él.')}
+            />
+          ) : (
+            <Card>
+              <CardHeader>
+                <CardTitle>{t('rivals.list.title', 'Rivales registrados')}</CardTitle>
+              </CardHeader>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>{t('rivals.col.name', 'Rival')}</TableHead>
+                    <TableHead>{t('rivals.col.competition', 'Competición')}</TableHead>
+                    <TableHead>{t('rivals.col.style', 'Estilo')}</TableHead>
+                    <TableHead className="text-right">{t('rivals.col.attack', 'Ataque')}</TableHead>
+                    <TableHead className="text-right">{t('rivals.col.defense', 'Defensa')}</TableHead>
+                    {writable && <TableHead className="text-right" />}
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {rivals.map((rival) => (
+                    <TableRow key={rival.id}>
+                      <TableCell className="font-medium text-foreground">{rival.name}</TableCell>
+                      <TableCell className="text-muted-foreground">{rival.competition ?? '--'}</TableCell>
+                      <TableCell>
+                        <Badge variant="purple">{STYLE_LABELS[rival.play_style] ?? rival.play_style}</Badge>
+                      </TableCell>
+                      <TableCell className="text-right text-muted-foreground">{rival.attack_rating ?? '--'}</TableCell>
+                      <TableCell className="text-right text-muted-foreground">{rival.defense_rating ?? '--'}</TableCell>
+                      {writable && (
+                        <TableCell className="text-right">
+                          <Button variant="ghost" size="icon" onClick={() => handleDelete(rival)} aria-label={t('rivals.delete', 'Eliminar')}>
+                            <Trash2 className="size-4 text-danger" aria-hidden="true" />
+                          </Button>
+                        </TableCell>
+                      )}
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </Card>
+          )}
+        </TabsContent>
+      </Tabs>
     </div>
   );
 }

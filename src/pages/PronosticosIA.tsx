@@ -31,6 +31,8 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/Table';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/Tabs';
+import { PhysicalForecastPanel } from '@/features/physicalForecast/PhysicalForecastPanel';
 import { fetchForecasts, type ForecastEntry, type ForecastsResult } from '@/lib/backendApi';
 
 type LoadState = 'loading' | 'error' | 'ready';
@@ -60,6 +62,31 @@ function riskLevel(f: ForecastEntry): RiskFilter {
 }
 
 export default function PronosticosIA({ orgId }: { orgId: string }) {
+  const { t } = useTranslation();
+  return (
+    <div>
+      <div className="mb-5">
+        <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight text-foreground">
+          <BrainCircuit className="size-6 text-purple" aria-hidden="true" />
+          {t('pronosticos.title', 'Pronósticos IA')}
+        </h1>
+        <p className="mt-1 text-sm text-muted-foreground">
+          {t('pronosticos.subtitle', 'Riesgo de lesión y fatiga + proyección ofensiva por jugador, según los modelos entrenados con tus datos')}
+        </p>
+      </div>
+      <Tabs defaultValue="risk">
+        <TabsList>
+          <TabsTrigger value="risk">{t('intel.physical.tabRisk')}</TabsTrigger>
+          <TabsTrigger value="physical">{t('intel.physical.tab')}</TabsTrigger>
+        </TabsList>
+        <TabsContent value="risk"><RiskForecasts orgId={orgId} /></TabsContent>
+        <TabsContent value="physical"><PhysicalForecastPanel orgId={orgId} /></TabsContent>
+      </Tabs>
+    </div>
+  );
+}
+
+function RiskForecasts({ orgId }: { orgId: string }) {
   const { t } = useTranslation();
   const [state, setState] = useState<LoadState>('loading');
   const [data, setData] = useState<ForecastsResult | null>(null);
@@ -113,16 +140,6 @@ export default function PronosticosIA({ orgId }: { orgId: string }) {
 
   return (
     <div>
-      <div className="mb-6">
-        <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight text-foreground">
-          <BrainCircuit className="size-6 text-purple" aria-hidden="true" />
-          {t('pronosticos.title', 'Pronósticos IA')}
-        </h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          {t('pronosticos.subtitle', 'Riesgo de lesión y fatiga + proyección ofensiva por jugador, según los modelos entrenados con tus datos')}
-        </p>
-      </div>
-
       <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard label={t('pronosticos.kpi.withForecast', 'Jugadores con pronóstico')} value={data.summary.players_with_forecast} icon={Activity} accent="ai" />
         <StatCard label={t('pronosticos.kpi.highInjury', 'Riesgo de lesión alto')} value={data.summary.high_injury_risk} icon={HeartPulse} accent={data.summary.high_injury_risk > 0 ? 'danger' : 'success'} />

@@ -33,6 +33,7 @@ import {
   SelectValue,
 } from '@/components/ui/Select';
 import { Switch } from '@/components/ui/Switch';
+import { Tactics3DTab } from '@/features/tactics3d/Tactics3DTab';
 import { getBackendUrl, computeSituationalXg, simulatePlay, suggestBestXi, simulateMatch, simulateVsRival, listRivals } from '@/lib/backendApi';
 import { fetchTeams, type TeamOption } from '@/lib/importers/playerLookup';
 import { supabase } from '@/lib/supabase';
@@ -278,94 +279,66 @@ function XgTab({ orgId }: { orgId: string }) {
   const [underPressure, setUnderPressure] = useState(false);
   // Modo de interacción: colocar el tiro o colocar defensores/portero.
   const [placeMode, setPlaceMode] = useState<'shot' | 'defender'>('shot');
-  // Defensores colocados (coords SB). Un defensor cerca de la línea de tiro
-  // activa `under_pressure` automáticamente — la presión defensiva es un
-  // factor real del modelo de xG.
+  // Defensores colocados (coords SB): viajan al modelo de xG.
   const [defenders, setDefenders] = useState<Array<[number, number]>>([]);
 
   const [result, setResult] = useState<XgResult | null>(null);
   const [loadState, setLoadState] = useState<XgLoadState>('idle');
+  const [retryToken, setRetryToken] = useState(0);
 
   const backendUrl = getBackendUrl();
 
-  /** ¿Hay algún defensor a menos de ~4yd de la línea recta tiro→arco? */
-  const pressureFromDefenders = useCallback(
-    (sx: number, sy: number, defs: Array<[number, number]>) => {
-      const gx = 120;
-      const gy = 40;
-      for (const [dx, dy] of defs) {
-        // Distancia del defensor al segmento tiro→arco.
-        const vx = gx - sx;
-        const vy = gy - sy;
-        const wx = dx - sx;
-        const wy = dy - sy;
-        const len2 = vx * vx + vy * vy || 1;
-        const tRaw = (wx * vx + wy * vy) / len2;
-        const tt = Math.max(0, Math.min(1, tRaw));
-        const projx = sx + tt * vx;
-        const projy = sy + tt * vy;
-        const dist = Math.hypot(dx - projx, dy - projy);
-        if (dist <= 4) return true;
-      }
-      return false;
-    },
-    [],
-  );
-
-  const handlePitchClick = useCallback(
-    async (e: React.MouseEvent<SVGSVGElement>) => {
-      if (!backendUrl) return;
-      const [sbX, sbY] = eventToSb(e);
-
-      // Modo "colocar defensor": agrega un defensor y recalcula el tiro actual
-      // (si ya hay uno) considerando la nueva presión defensiva.
-      if (placeMode === 'defender') {
-        const nextDefs: Array<[number, number]> = [...defenders, [sbX, sbY]];
-        setDefenders(nextDefs);
-        if (shotPos) {
-          const pressed = underPressure || pressureFromDefenders(shotPos[0], shotPos[1], nextDefs);
-          setLoadState('loading');
-          try {
-            const data = await computeSituationalXg({
-              location_x: shotPos[0], location_y: shotPos[1],
-              body_part: bodyPart, shot_type: shotType, under_pressure: pressed,
-            });
-            setResult(data);
-            setLoadState('ready');
-          } catch {
-            setLoadState('error');
-          }
-        }
-        return;
-      }
-
-      const [pxX, pxY] = sbToPx(sbX, sbY);
-      setShotPos([sbX, sbY]);
-      setShotPxPos([pxX, pxY]);
-      setLoadState('loading');
-      setResult(null);
-
-      try {
-        const pressed = underPressure || pressureFromDefenders(sbX, sbY, defenders);
-        const data = await computeSituationalXg({
-          location_x: sbX,
-          location_y: sbY,
-          body_part: bodyPart,
-          shot_type: shotType,
-          under_pressure: pressed,
-        });
+  // El xG se recalcula con CUALQUIER cambio (posición, cuerpo, tipo, defensas).
+  // Antes solo al hacer clic: cambiar a "Cabeza" dejaba en pantalla el xG del pie.
+  useEffect(() => {
+    if (!backendUrl || !shotPos) return undefined;
+    let isCurrent = true;
+    const [sx, sy] = shotPos;
+    // Presión = rival encima del tirador (así la anota StatsBomb). Tapar la
+    // línea de tiro ya lo mide el modelo con `defenders`: no se cuenta dos veces.
+    const pressed = underPressure || defenders.some(([dx, dy]) => Math.hypot(dx - sx, dy - sy) <= 4);
+    setLoadState('loading');
+    computeSituationalXg({
+      location_x: sx,
+      location_y: sy,
+      body_part: bodyPart,
+      shot_type: shotType,
+      under_pressure: pressed,
+      // Sin defensas colocadas se pide la situación promedio, no "nadie delante".
+      defenders: defenders.length ? defenders : undefined,
+    })
+      .then((data) => {
+        if (!isCurrent) return;
         setResult(data);
         setLoadState('ready');
-      } catch (err) {
+      })
+      .catch((err) => {
+        if (!isCurrent) return;
         toast({
           title: t('simulacion.xg.errorTitle', 'No se pudo calcular el xG'),
           description: err instanceof Error ? err.message : String(err),
           variant: 'danger',
         });
         setLoadState('error');
+      });
+    return () => {
+      isCurrent = false;
+    };
+  }, [backendUrl, shotPos, defenders, bodyPart, shotType, underPressure, retryToken, t]);
+
+  const handlePitchClick = useCallback(
+    (e: React.MouseEvent<SVGSVGElement>) => {
+      if (!backendUrl) return;
+      const [sbX, sbY] = eventToSb(e);
+      if (placeMode === 'defender') {
+        // Un equipo no puede tener más de 11 (y el backend lo rechaza).
+        setDefenders((prev) => (prev.length >= 11 ? prev : [...prev, [sbX, sbY]]));
+        return;
       }
+      setShotPos([sbX, sbY]);
+      setShotPxPos(sbToPx(sbX, sbY));
     },
-    [backendUrl, bodyPart, shotType, underPressure, t, placeMode, defenders, shotPos, pressureFromDefenders],
+    [backendUrl, placeMode],
   );
 
   const handleReset = () => {
@@ -552,6 +525,7 @@ function XgTab({ orgId }: { orgId: string }) {
         <p className="text-center text-xs text-muted-foreground">
           {t('simulacion.xg.pitchLabel', 'Media cancha interactiva — coordenadas de cancha (0–120 × 0–80)')}
         </p>
+        <p className="text-center text-xs text-muted-foreground">{t('intel.xgHelp')}</p>
       </div>
 
       {/* Panel de resultados */}
@@ -577,16 +551,7 @@ function XgTab({ orgId }: { orgId: string }) {
 
         {loadState === 'error' && (
           <ErrorState
-            onRetry={() => {
-              if (shotPos) {
-                const fakeEvent = {
-                  clientX: 0,
-                  clientY: 0,
-                  currentTarget: svgRef.current as unknown as SVGSVGElement,
-                } as React.MouseEvent<SVGSVGElement>;
-                void handlePitchClick(fakeEvent);
-              }
-            }}
+            onRetry={() => setRetryToken((n) => n + 1)}
           />
         )}
 
@@ -647,7 +612,7 @@ function XgTab({ orgId }: { orgId: string }) {
                 <CardContent className="space-y-2">
                   {Object.entries(result.multipliers).map(([key, val]) => (
                     <div key={key} className="flex items-center justify-between text-xs">
-                      <span className="text-muted-foreground">{key}</span>
+                      <span className="text-muted-foreground">{t(`intel.xgFactors.${key}`, key)}</span>
                       <span
                         className="font-mono font-medium"
                         style={{ color: val >= 1 ? colors.green : colors.orange }}
@@ -763,6 +728,7 @@ function PlayTab({ orgId: _orgId }: { orgId: string }) {
         to_x: pt.sbX,
         to_y: pt.sbY,
         under_pressure: pt.underPressure,
+        ...(pt.actionType === 'shot' && rivals.length ? { defenders: rivals.slice(0, 11) } : {}),
       };
     });
 
@@ -1693,15 +1659,16 @@ function MatchTab({ orgId }: { orgId: string }) {
 // Componente principal
 // ---------------------------------------------------------------------------
 
-type Tab = 'xg' | 'play' | 'xi' | 'match';
+type Tab = 'xg' | 'play' | '3d' | 'xi' | 'match';
 
-export default function SimulacionIA({ orgId, role: _role }: { orgId: string; role: string | null }) {
+export default function SimulacionIA({ orgId, userId }: { orgId: string; userId: string }) {
   const { t } = useTranslation();
   const [activeTab, setActiveTab] = useState<Tab>('xg');
 
   const tabs: Array<{ key: Tab; label: string }> = [
     { key: 'xg', label: t('simulacion.tabs.xg', 'xG Interactivo') },
     { key: 'play', label: t('simulacion.tabs.play', 'Simular Jugada') },
+    { key: '3d', label: t('intel.tactics3d.tab') },
     { key: 'xi', label: t('simulacion.tabs.xi', '11 Ideal') },
     { key: 'match', label: t('simulacion.tabs.match', 'Enfrentamiento') },
   ];
@@ -1748,6 +1715,7 @@ export default function SimulacionIA({ orgId, role: _role }: { orgId: string; ro
       {/* Contenido de la pestaña activa */}
       {activeTab === 'xg' && <XgTab orgId={orgId} />}
       {activeTab === 'play' && <PlayTab orgId={orgId} />}
+      {activeTab === '3d' && <Tactics3DTab orgId={orgId} userId={userId} />}
       {activeTab === 'xi' && <XiTab orgId={orgId} />}
       {activeTab === 'match' && <MatchTab orgId={orgId} />}
     </div>

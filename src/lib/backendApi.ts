@@ -327,6 +327,9 @@ export interface XgParams {
   body_part?: string;
   under_pressure?: boolean;
   shot_type?: string;
+  /** Rivales de campo (coords StatsBomb, máx. 11): el modelo mide cuánto tapan el arco. */
+  defenders?: Array<[number, number]>;
+  keeper?: [number, number];
 }
 
 export interface XgResult {
@@ -373,6 +376,10 @@ export interface PlayAction {
   to_x: number;
   to_y: number;
   under_pressure?: boolean;
+  /** Solo en el remate: posiciones rivales para el xG. */
+  body_part?: string;
+  defenders?: Array<[number, number]>;
+  keeper?: [number, number];
 }
 
 export interface SimulatePlayAction {

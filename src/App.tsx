@@ -20,6 +20,7 @@ import Login from './pages/Login';
 const Administracion = lazyWithRetry(() => import('./pages/Administracion'));
 const AiIntelligenceCenter = lazyWithRetry(() => import('./pages/AiIntelligenceCenter'));
 const Alertas = lazyWithRetry(() => import('./pages/Alertas'));
+const AnalisisTactico = lazyWithRetry(() => import('./pages/AnalisisTactico'));
 const Analisis = lazyWithRetry(() => import('./pages/Analisis'));
 const AthletePortal = lazyWithRetry(() => import('./pages/AthletePortal'));
 const Atletas = lazyWithRetry(() => import('./pages/Atletas'));
@@ -29,6 +30,7 @@ const Dashboard = lazyWithRetry(() => import('./pages/Dashboard'));
 const Equipos = lazyWithRetry(() => import('./pages/Equipos'));
 const ModuloEntrenador = lazyWithRetry(() => import('./pages/ModuloEntrenador'));
 const ModelosIa = lazyWithRetry(() => import('./pages/ModelosIa'));
+const PlanificacionEntrenamientos = lazyWithRetry(() => import('./pages/PlanificacionEntrenamientos'));
 const PlayerProfile = lazyWithRetry(() => import('./pages/PlayerProfile'));
 const PizarraTactica = lazyWithRetry(() => import('./pages/PizarraTactica'));
 const Scouting = lazyWithRetry(() => import('./pages/Scouting'));
@@ -137,7 +139,9 @@ export default function App() {
           <Route path="/scouting" element={<NavGate navKey="/scouting"><Scouting orgId={orgId} /></NavGate>} />
           <Route path="/statsbomb" element={<NavGate navKey="/statsbomb"><StatsBombAnalytics orgId={orgId} /></NavGate>} />
           <Route path="/statsbomb-jugadores" element={<NavGate navKey="/statsbomb-jugadores"><StatsBombPlayers /></NavGate>} />
-          <Route path="/simulacion" element={<NavGate navKey="/simulacion"><SimulacionIA orgId={orgId} role={role} /></NavGate>} />
+          <Route path="/simulacion" element={<NavGate navKey="/simulacion"><SimulacionIA orgId={orgId} userId={profile.user_id} /></NavGate>} />
+          <Route path="/analisis-tactico" element={<NavGate navKey="/analisis-tactico"><AnalisisTactico orgId={orgId} role={role} /></NavGate>} />
+          <Route path="/planificacion" element={<NavGate navKey="/planificacion"><PlanificacionEntrenamientos orgId={orgId} userId={profile.user_id} /></NavGate>} />
           <Route path="/rivales" element={<NavGate navKey="/rivales"><Rivales orgId={orgId} role={role} /></NavGate>} />
           <Route path="/vitrina" element={<NavGate navKey="/vitrina"><Vitrina orgId={orgId} role={role} /></NavGate>} />
           <Route path="/reportes" element={<NavGate navKey="/reportes"><Reportes orgId={orgId} role={role} /></NavGate>} />

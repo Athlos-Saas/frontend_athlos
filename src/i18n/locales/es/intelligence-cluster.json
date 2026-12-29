@@ -1,0 +1,470 @@
+{
+  "intel": {
+    "common": {
+      "saveError": "No se pudo guardar",
+      "openInBoard": "Abrir en la pizarra",
+      "calculating": "Calculando…",
+      "planWeek": "Planificar la semana",
+      "team": "Equipo",
+      "teamsError": "No se pudieron cargar los equipos",
+      "noTeams": "Aún no hay equipos registrados",
+      "all": "Todos",
+      "retry": "Reintentar"
+    },
+    "focus": {
+      "high_press": "Presión alta",
+      "possession": "Posesión",
+      "defensive_shape": "Orden defensivo",
+      "transitions": "Transiciones",
+      "finishing": "Finalización",
+      "set_pieces": "Balón parado"
+    },
+    "zones": {
+      "high": "Carga alta",
+      "caution": "Precaución",
+      "optimal": "Óptima",
+      "low": "Carga baja",
+      "no_data": "Sin datos suficientes"
+    },
+    "xgFactors": {
+      "under_pressure": "Bajo presión",
+      "first_time": "De primera",
+      "follows_dribble": "Tras regate",
+      "open_goal": "Portería vacía",
+      "free_kick": "Tiro libre",
+      "from_corner": "Tras córner",
+      "from_counter": "En contragolpe",
+      "from_set_piece": "Tras balón parado",
+      "header": "De cabeza",
+      "defenders_in_cone": "Rivales tapando el arco"
+    },
+    "xgHelp": "Sin defensas se calcula la situación promedio de un tiro real. Las defensas que tapan el arco o presionan al tirador bajan el xG.",
+    "tactics3d": {
+      "tab": "Táctica 3D",
+      "source": "Jugada o ejercicio",
+      "fromBoard": "Mi pizarra: {{name}}",
+      "ownShape": "Nuestra formación",
+      "rivalShape": "Formación rival",
+      "camera": "Cámara",
+      "cameras": {
+        "broadcast": "Televisión",
+        "tactical": "Aérea",
+        "goal": "Detrás del arco",
+        "player": "Ojos del jugador",
+        "free": "Libre (arrastrar)"
+      },
+      "follow": "Jugador",
+      "ownPlayer": "Propio {{num}}",
+      "rivalPlayer": "Rival {{num}}",
+      "speed": "Velocidad",
+      "speeds": {
+        "slow": "Lenta",
+        "normal": "Normal",
+        "fast": "Rápida"
+      },
+      "noWebgl": "Este navegador no puede mostrar gráficos 3D. Activa la aceleración por hardware o prueba con otro navegador.",
+      "loading": "Cargando la cancha 3D…",
+      "play": "Reproducir",
+      "pause": "Pausar",
+      "restart": "Volver a empezar",
+      "timeline": "Momento de la jugada",
+      "static": "Este ejercicio no tiene animación. Agrégale fotogramas en la pizarra para reproducirlo.",
+      "evaluation": "Valoración de la jugada",
+      "evaluationHelp": "El remate usa el modelo de xG con la posición de cada rival. Los pases y conducciones usan una fórmula de referencia.",
+      "finalXg": "xG del remate",
+      "actions": {
+        "pass": "Pase",
+        "carry": "Conducción",
+        "shot": "Remate"
+      },
+      "overall": "Probabilidad de que salga toda la secuencia: {{value}}%",
+      "boardHelp": "Ejercicio de tu pizarra. Para cambiar posiciones o movimientos, edítalo allí."
+    },
+    "plays": {
+      "counter_attack": {
+        "name": "Contragolpe por banda",
+        "description": "Robo en campo propio, salida rápida al extremo y centro atrás para el delantero."
+      },
+      "build_up": {
+        "name": "Salida desde el portero",
+        "description": "El equipo supera la primera presión por dentro y termina por la banda contraria."
+      },
+      "overlap": {
+        "name": "Desdoblamiento del lateral",
+        "description": "El extremo fija por dentro y el lateral lo dobla por fuera para centrar."
+      },
+      "third_man": {
+        "name": "Tercer hombre",
+        "description": "El delantero descarga de cara y el extremo ataca la espalda de la defensa."
+      },
+      "corner_kick": {
+        "name": "Córner al primer palo",
+        "description": "Centro al primer palo con bloqueos y remate de cabeza."
+      },
+      "high_press": {
+        "name": "Presión alta tras saque de meta",
+        "description": "Se orienta la salida rival a la banda, se roba y se finaliza cerca del arco."
+      }
+    },
+    "drills": {
+      "warm_up": {
+        "name": "Calentamiento",
+        "notes": "Movilidad articular, desplazamientos y cambios de ritmo progresivos entre conos."
+      },
+      "mobility": {
+        "name": "Movilidad y estiramientos",
+        "notes": "En círculo, ritmo suave. Cadera, isquios y tobillos."
+      },
+      "recovery_circuit": {
+        "name": "Circuito regenerativo",
+        "notes": "Trote suave alrededor del cuadrado, alternando con caminata."
+      },
+      "activation_rondo": {
+        "name": "Rondo de activación",
+        "notes": "5 contra 2 a uno o dos toques. Series cortas, sin fatiga."
+      },
+      "positional_rondo": {
+        "name": "Juego de posición",
+        "notes": "6 contra 4. Buscar al hombre libre por dentro antes de cambiar de lado."
+      },
+      "build_up": {
+        "name": "Salida de balón",
+        "notes": "Portero y defensas superan la presión de cinco rivales. Punto al pasar el mediocampo con control."
+      },
+      "press_trap": {
+        "name": "Trampa de presión",
+        "notes": "Orientar el pase hacia la banda y saltar cuando el lateral recibe de espaldas."
+      },
+      "press_after_loss": {
+        "name": "Presión tras pérdida",
+        "notes": "Al perder el balón, cinco segundos de presión para recuperarlo."
+      },
+      "block_shift": {
+        "name": "Basculación del bloque",
+        "notes": "Dos líneas de cuatro se desplazan con el balón. Mantener distancias cortas."
+      },
+      "box_defense": {
+        "name": "Defensa del área",
+        "notes": "Defender centros laterales: marca, primer contacto y despeje orientado."
+      },
+      "counter_attack": {
+        "name": "Contraataque 4 contra 2",
+        "notes": "Desde el robo, finalizar en menos de diez segundos."
+      },
+      "transition_waves": {
+        "name": "Oleadas de transición",
+        "notes": "3 contra 3 de ida y vuelta. Quien pierde el balón repliega de inmediato."
+      },
+      "finishing_circuit": {
+        "name": "Circuito de finalización",
+        "notes": "Pared con el apoyo y remate de primera. Alternar los dos lados."
+      },
+      "cross_finish": {
+        "name": "Centro y remate",
+        "notes": "Ataque al primer y segundo palo con dos defensores."
+      },
+      "corner_attack": {
+        "name": "Córner ofensivo",
+        "notes": "Ensayar movimientos y bloqueos. Repetir por ambos lados."
+      },
+      "corner_defense": {
+        "name": "Córner defensivo",
+        "notes": "Marca mixta, despeje y salida rápida."
+      },
+      "sprint_reaction": {
+        "name": "Velocidad de reacción",
+        "notes": "Salidas de 20 metros en parejas a la señal. Recuperación completa entre repeticiones."
+      },
+      "small_sided": {
+        "name": "Juego reducido",
+        "notes": "4 contra 4 con porteros en espacio corto. Series con descanso."
+      },
+      "conditioned_match": {
+        "name": "Partido condicionado",
+        "notes": "Partido con una regla ligada al foco de la semana."
+      }
+    },
+    "rival": {
+      "tab": "Análisis automático",
+      "subtitle": "Analiza cualquier equipo de tus ligas y guarda rivales para simular enfrentamientos",
+      "loadingOptions": "Buscando equipos en tus ligas…",
+      "error": "No se pudo analizar al rival",
+      "noData": "Sin estadísticas de liga",
+      "noDataHelp": "No hay más equipos disponibles. Los rivales salen de las estadísticas de liga cargadas en Competiciones.",
+      "saved": "Rival guardado",
+      "noFindings": "Nada se aleja lo suficiente de la media de la liga.",
+      "league": "Liga y temporada",
+      "team": "Equipo rival",
+      "pickTeam": "Elige un equipo",
+      "autoRating": "Automática",
+      "formHelp": "Elige un equipo de tus ligas. Con “Automática”, la fuerza se calcula con sus estadísticas.",
+      "analyzing": "Analizando al rival…",
+      "strengths": "Dónde es peligroso",
+      "weaknesses": "Dónde se le puede atacar",
+      "comparison": "Comparación con la liga",
+      "comparisonHelp": "{{players}} jugadores listados de este equipo; {{teams}} equipos en la competición.",
+      "metric": "Dato",
+      "leagueAverage": "Media de la liga",
+      "percentile": "Percentil",
+      "keyPlayers": "Jugadores a vigilar",
+      "keyPlayersHelp": "Los que más participan en sus goles.",
+      "player": "Jugador",
+      "games": "Partidos",
+      "goals": "Goles",
+      "assists": "Asistencias",
+      "share": "Parte de los goles",
+      "prepare": "Qué preparar",
+      "because": {
+        "strength": "Porque es fuerte en: {{metric}}",
+        "weakness": "Porque es débil en: {{metric}}"
+      },
+      "save": "Guardar como rival",
+      "limits": "La liga solo publica a los jugadores más destacados de cada rival, así que se comparan los cinco mejores de cada equipo. Un percentil 100 es el mejor de la competición.",
+      "metrics": {
+        "attack_per_game": "Goles y asistencias por partido",
+        "shots_per_game": "Remates por partido",
+        "conversion": "Goles por remate",
+        "accuracy": "Remates a puerta",
+        "goal_concentration": "Dependencia de un goleador",
+        "conceded_per_game": "Goles recibidos por partido",
+        "save_pct": "Paradas del portero",
+        "cards_per_game": "Tarjetas por partido"
+      },
+      "advice": {
+        "strength": {
+          "attack_per_game": "Cierra espacios cerca del área: genera más que la mayoría.",
+          "shots_per_game": "Remata mucho: bloquea tiros y evita segundas jugadas.",
+          "conversion": "Necesita pocas ocasiones: no concedas remates francos.",
+          "accuracy": "Afina bien: aprieta al rematador.",
+          "goal_concentration": "Reparte los goles: no basta con vigilar a uno.",
+          "conceded_per_game": "Recibe poco: hará falta paciencia y posesión.",
+          "save_pct": "Su portero para mucho: busca remates claros y cercanos.",
+          "cards_per_game": "Es disciplinado: no esperes regalos."
+        },
+        "weakness": {
+          "attack_per_game": "Le cuesta generar. Presiona arriba para que no salga cómodo.",
+          "shots_per_game": "Remata poco: puedes adelantar líneas.",
+          "conversion": "Falla mucho: llévalo a rematar desde lejos.",
+          "accuracy": "Apunta mal, sobre todo si se le presiona.",
+          "goal_concentration": "Depende de un jugador: anúlalo.",
+          "conceded_per_game": "Recibe muchos goles: busca el remate.",
+          "save_pct": "Su portero para poco: remata más.",
+          "cards_per_game": "Comete faltas: prepara el balón parado."
+        }
+      }
+    },
+    "physical": {
+      "tab": "Rendimiento físico",
+      "tabRisk": "Riesgo y goles",
+      "zoneFilter": "Zona de carga",
+      "error": "No se pudo calcular el pronóstico físico",
+      "noGps": "Este equipo no tiene datos GPS",
+      "noGpsHelp": "Importa sesiones de GPS para ver el pronóstico de cada atleta.",
+      "stale": "El último dato GPS es del {{date}} (hace {{days}} días). El pronóstico describe ese momento, no el estado de hoy.",
+      "kpi": {
+        "athletes": "Atletas con datos",
+        "high": "Carga alta",
+        "caution": "En precaución",
+        "low": "Carga baja"
+      },
+      "table": "Próxima sesión por atleta",
+      "tableHelp": "Valores esperados según sus sesiones anteriores. ACWR compara la carga de los últimos 7 días con la habitual. Elige un nombre para ver el detalle.",
+      "athlete": "Atleta",
+      "state": "Zona",
+      "trend": "Tendencia",
+      "targets": {
+        "player_load": "Player Load",
+        "distance_km": "Distancia (km)",
+        "top_speed_kmh": "Vel. máx. (km/h)"
+      },
+      "noRows": "Ningún atleta en esta zona.",
+      "chart": "Carga reciente de {{name}}",
+      "chartHelp": "La línea discontinua es lo esperado para la próxima sesión.",
+      "expected": "Esperado",
+      "scenarios": "Si la próxima semana…",
+      "scenariosHelp": "Cómo quedaría su ACWR según la carga que le des.",
+      "noScenarios": "Hace falta más historial para comparar escenarios.",
+      "scenario": {
+        "reduce": "Reduces la carga",
+        "maintain": "Mantienes la carga",
+        "increase": "Aumentas la carga"
+      },
+      "weeklyLoad": "{{value}} de Player Load semanal",
+      "quality": "Qué tan fiable es",
+      "qualityHelp": "Error medio al predecir sesiones que el modelo no había visto, comparado con usar solo la media del atleta.",
+      "fewSamples": "Pocas sesiones para evaluar ({{count}})",
+      "errors": "Modelo ±{{model}} · media ±{{average}}",
+      "method": {
+        "model": "Se usa el modelo.",
+        "average": "Se usa la media: el modelo no la mejora."
+      }
+    },
+    "plan": {
+      "title": "Planificación de entrenamientos",
+      "subtitle": "La semana hasta el próximo partido, con la carga ajustada a los datos de cada atleta",
+      "matchDate": "Fecha del partido",
+      "mainFocus": "Foco principal",
+      "secondFocus": "Segundo foco",
+      "auto": "Automático",
+      "loading": "Armando la semana…",
+      "error": "No se pudo crear el plan",
+      "warnings": {
+        "no_gps": "Este equipo no tiene datos GPS: el plan muestra el reparto de la semana, sin cargas ni grupos individuales.",
+        "stale_gps": "El último dato GPS es del {{date}} (hace {{days}} días). Es demasiado antiguo para ajustar la carga por atleta."
+      },
+      "focusSource": {
+        "selected": "Focos elegidos: {{focuses}}.",
+        "default": "Focos por defecto: {{focuses}}. Elige otros o analiza a tu rival para ajustarlos."
+      },
+      "types": {
+        "build": "Construcción",
+        "strength": "Fuerza",
+        "endurance": "Resistencia",
+        "speed": "Velocidad",
+        "activation": "Activación",
+        "match": "Partido",
+        "recovery": "Recuperación"
+      },
+      "share": "{{value}}% de la carga de partido",
+      "groupsTitle": "Grupos por atleta",
+      "groupsHelp": "Según su carga reciente (ACWR) y su disponibilidad.",
+      "noAthletes": "No hay atletas en este equipo.",
+      "method": "El reparto de la semana sigue la práctica habitual de preparación de fútbol; no lo aprende un modelo. El cuerpo técnico y médico decide la carga final.",
+      "groups": {
+        "unavailable": {
+          "name": "No disponible",
+          "help": "No entrena con el grupo."
+        },
+        "reduced": {
+          "name": "Carga reducida",
+          "help": "Viene de una carga muy alta."
+        },
+        "controlled": {
+          "name": "Carga controlada",
+          "help": "Vigilar durante la semana."
+        },
+        "progressive": {
+          "name": "Subida progresiva",
+          "help": "Viene de poca carga: aumentar poco a poco."
+        },
+        "general": {
+          "name": "Grupo general",
+          "help": "Sin GPS reciente no se ajusta la carga de cada atleta."
+        },
+        "full": {
+          "name": "Carga completa",
+          "help": "Entrena con normalidad."
+        }
+      }
+    },
+    "tactical": {
+      "title": "Análisis táctico IA",
+      "subtitle": "Cómo jugó cada equipo, leído desde tus videos procesados",
+      "loadingVideos": "Buscando videos analizados…",
+      "error": "No se pudo leer el partido",
+      "noVideos": "Sin videos con datos de equipo",
+      "noVideosHelp": "Procesa un video en Análisis para obtener su lectura táctica.",
+      "goVideos": "Ir a Análisis",
+      "video": "Video",
+      "reading": "Leyendo el partido…",
+      "geometry": {
+        "approximate": "No se reconocieron las líneas de la cancha: los metros son aproximados y no se estima la formación.",
+        "unusable": "Las distancias de este video no son fiables, así que no se muestran medidas en metros."
+      },
+      "mixedTeams": "El video no permitió separar a los dos equipos por color de camiseta. No se muestran lecturas por equipo.",
+      "team": "Equipo {{n}}",
+      "sample": "{{passes}} pases, {{turnovers}} pérdidas y {{shots}} remates detectados",
+      "noReadings": "No hay datos suficientes para afirmar nada de este equipo.",
+      "notMeasured": "No medido en este video: {{list}}.",
+      "missing": {
+        "shape": "forma del bloque",
+        "defensive_line": "línea defensiva",
+        "possession": "posesión y pases",
+        "shots": "remates",
+        "formation": "formación"
+      },
+      "train": "Entrenar {{focus}}",
+      "report": "Informe táctico",
+      "reportHelp": "La IA redacta un resumen usando solo las lecturas de arriba.",
+      "generate": "Generar informe",
+      "readings": {
+        "width_narrow": {
+          "name": "Ancho reducido",
+          "text": "Juega por dentro y deja libres las bandas."
+        },
+        "width_medium": {
+          "name": "Ancho medio",
+          "text": "Ocupa el ancho sin estirarse."
+        },
+        "width_wide": {
+          "name": "Ancho amplio",
+          "text": "Abre el campo con jugadores en ambas bandas."
+        },
+        "block_compact": {
+          "name": "Bloque compacto",
+          "text": "Poca distancia entre la defensa y el ataque."
+        },
+        "block_medium": {
+          "name": "Bloque medio",
+          "text": "Distancia normal entre líneas."
+        },
+        "block_stretched": {
+          "name": "Bloque largo",
+          "text": "Hay espacio entre líneas que el rival puede usar."
+        },
+        "line_low": {
+          "name": "Defensa baja",
+          "text": "Defiende cerca de su área."
+        },
+        "line_medium": {
+          "name": "Defensa media",
+          "text": "Defiende a media altura."
+        },
+        "line_high": {
+          "name": "Defensa alta",
+          "text": "Deja espacio a la espalda."
+        },
+        "possession_low": {
+          "name": "Poca posesión",
+          "text": "Pasa la mayor parte del tiempo sin balón."
+        },
+        "possession_even": {
+          "name": "Posesión pareja",
+          "text": "Se reparte el balón con el rival."
+        },
+        "possession_high": {
+          "name": "Mucha posesión",
+          "text": "Domina el balón."
+        },
+        "turnovers_low": {
+          "name": "Pocas pérdidas",
+          "text": "Cuida bien el balón."
+        },
+        "turnovers_medium": {
+          "name": "Pérdidas normales",
+          "text": "Pierde el balón con frecuencia normal."
+        },
+        "turnovers_high": {
+          "name": "Muchas pérdidas",
+          "text": "Pierde el balón con facilidad."
+        },
+        "hub_dependent": {
+          "name": "Depende de un jugador",
+          "text": "Gran parte de los pases pasa por la misma persona."
+        },
+        "hub_shared": {
+          "name": "Juego repartido",
+          "text": "Los pases se reparten entre varios jugadores."
+        },
+        "shooting_good": {
+          "name": "Buena puntería",
+          "text": "Buena parte de sus remates va a puerta."
+        },
+        "shooting_poor": {
+          "name": "Poca puntería",
+          "text": "Pocos remates van a puerta."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,470 @@
+{
+  "intel": {
+    "common": {
+      "saveError": "Could not save",
+      "openInBoard": "Open in board",
+      "calculating": "Calculating…",
+      "planWeek": "Plan the week",
+      "team": "Team",
+      "teamsError": "Could not load teams",
+      "noTeams": "No teams registered yet",
+      "all": "All",
+      "retry": "Retry"
+    },
+    "focus": {
+      "high_press": "High press",
+      "possession": "Possession",
+      "defensive_shape": "Defensive shape",
+      "transitions": "Transitions",
+      "finishing": "Finishing",
+      "set_pieces": "Set pieces"
+    },
+    "zones": {
+      "high": "High load",
+      "caution": "Caution",
+      "optimal": "Optimal",
+      "low": "Low load",
+      "no_data": "Not enough data"
+    },
+    "xgFactors": {
+      "under_pressure": "Under pressure",
+      "first_time": "First time",
+      "follows_dribble": "After a dribble",
+      "open_goal": "Open goal",
+      "free_kick": "Free kick",
+      "from_corner": "From a corner",
+      "from_counter": "On a counter",
+      "from_set_piece": "From a set piece",
+      "header": "Header",
+      "defenders_in_cone": "Opponents blocking the goal"
+    },
+    "xgHelp": "With no defenders this is the average real shot. Defenders blocking the goal or pressing the shooter lower the xG.",
+    "tactics3d": {
+      "tab": "3D tactics",
+      "source": "Play or drill",
+      "fromBoard": "My board: {{name}}",
+      "ownShape": "Our formation",
+      "rivalShape": "Opponent formation",
+      "camera": "Camera",
+      "cameras": {
+        "broadcast": "Broadcast",
+        "tactical": "Top view",
+        "goal": "Behind the goal",
+        "player": "Player view",
+        "free": "Free (drag)"
+      },
+      "follow": "Player",
+      "ownPlayer": "Own {{num}}",
+      "rivalPlayer": "Opponent {{num}}",
+      "speed": "Speed",
+      "speeds": {
+        "slow": "Slow",
+        "normal": "Normal",
+        "fast": "Fast"
+      },
+      "noWebgl": "This browser cannot show 3D graphics. Turn on hardware acceleration or try another browser.",
+      "loading": "Loading the 3D pitch…",
+      "play": "Play",
+      "pause": "Pause",
+      "restart": "Restart",
+      "timeline": "Point in the play",
+      "static": "This drill has no animation. Add frames in the board to play it.",
+      "evaluation": "Play rating",
+      "evaluationHelp": "The shot uses the xG model with every opponent’s position. Passes and carries use a reference formula.",
+      "finalXg": "Shot xG",
+      "actions": {
+        "pass": "Pass",
+        "carry": "Carry",
+        "shot": "Shot"
+      },
+      "overall": "Chance the whole sequence comes off: {{value}}%",
+      "boardHelp": "Drill from your board. Edit it there to change positions or movements."
+    },
+    "plays": {
+      "counter_attack": {
+        "name": "Wing counter-attack",
+        "description": "Win the ball in our half, release the winger and cut it back for the striker."
+      },
+      "build_up": {
+        "name": "Build-up from the keeper",
+        "description": "The team plays through the first press and finishes down the far side."
+      },
+      "overlap": {
+        "name": "Full-back overlap",
+        "description": "The winger pins inside while the full-back overlaps to cross."
+      },
+      "third_man": {
+        "name": "Third man",
+        "description": "The striker lays it off and the winger attacks the space behind."
+      },
+      "corner_kick": {
+        "name": "Near-post corner",
+        "description": "Near-post delivery with blocks and a header."
+      },
+      "high_press": {
+        "name": "High press on a goal kick",
+        "description": "Steer the opponent wide, win it back and finish close to goal."
+      }
+    },
+    "drills": {
+      "warm_up": {
+        "name": "Warm-up",
+        "notes": "Joint mobility, movement and gradual changes of pace between cones."
+      },
+      "mobility": {
+        "name": "Mobility and stretching",
+        "notes": "In a circle, gentle pace. Hips, hamstrings and ankles."
+      },
+      "recovery_circuit": {
+        "name": "Recovery circuit",
+        "notes": "Easy jog around the square, alternating with walking."
+      },
+      "activation_rondo": {
+        "name": "Activation rondo",
+        "notes": "5 v 2, one or two touches. Short sets, no fatigue."
+      },
+      "positional_rondo": {
+        "name": "Positional rondo",
+        "notes": "6 v 4. Find the free player inside before switching sides."
+      },
+      "build_up": {
+        "name": "Build-up play",
+        "notes": "Keeper and defenders beat five pressing opponents. One point for crossing midfield in control."
+      },
+      "press_trap": {
+        "name": "Pressing trap",
+        "notes": "Force the pass wide and jump when the full-back receives facing his own goal."
+      },
+      "press_after_loss": {
+        "name": "Counter-press",
+        "notes": "On losing the ball, press for five seconds to win it back."
+      },
+      "block_shift": {
+        "name": "Block shifting",
+        "notes": "Two lines of four shift with the ball. Keep the distances short."
+      },
+      "box_defense": {
+        "name": "Box defending",
+        "notes": "Defend crosses: marking, first contact and directed clearances."
+      },
+      "counter_attack": {
+        "name": "4 v 2 counter-attack",
+        "notes": "From winning the ball, finish within ten seconds."
+      },
+      "transition_waves": {
+        "name": "Transition waves",
+        "notes": "3 v 3 up and down. Whoever loses the ball recovers at once."
+      },
+      "finishing_circuit": {
+        "name": "Finishing circuit",
+        "notes": "One-two with the support player and a first-time shot. Alternate sides."
+      },
+      "cross_finish": {
+        "name": "Cross and finish",
+        "notes": "Attack the near and far post against two defenders."
+      },
+      "corner_attack": {
+        "name": "Attacking corner",
+        "notes": "Rehearse runs and blocks. Repeat from both sides."
+      },
+      "corner_defense": {
+        "name": "Defending corner",
+        "notes": "Mixed marking, clearance and quick break."
+      },
+      "sprint_reaction": {
+        "name": "Reaction sprints",
+        "notes": "20-metre starts in pairs on the signal. Full recovery between reps."
+      },
+      "small_sided": {
+        "name": "Small-sided game",
+        "notes": "4 v 4 with keepers in a tight space. Sets with rest."
+      },
+      "conditioned_match": {
+        "name": "Conditioned game",
+        "notes": "Game with one rule tied to the focus of the week."
+      }
+    },
+    "rival": {
+      "tab": "Automatic analysis",
+      "subtitle": "Analyse any team in your leagues and save opponents to simulate match-ups",
+      "loadingOptions": "Finding teams in your leagues…",
+      "error": "Could not analyse the opponent",
+      "noData": "No league statistics",
+      "noDataHelp": "No more teams available. Opponents come from the league statistics loaded in Competitions.",
+      "saved": "Opponent saved",
+      "noFindings": "Nothing stands out enough from the league average.",
+      "league": "League and season",
+      "team": "Opponent",
+      "pickTeam": "Choose a team",
+      "autoRating": "Automatic",
+      "formHelp": "Choose a team from your leagues. With “Automatic”, strength is calculated from its statistics.",
+      "analyzing": "Analysing the opponent…",
+      "strengths": "Where they are dangerous",
+      "weaknesses": "Where they can be hurt",
+      "comparison": "League comparison",
+      "comparisonHelp": "{{players}} listed players for this team; {{teams}} teams in the competition.",
+      "metric": "Metric",
+      "leagueAverage": "League average",
+      "percentile": "Percentile",
+      "keyPlayers": "Players to watch",
+      "keyPlayersHelp": "Those most involved in their goals.",
+      "player": "Player",
+      "games": "Games",
+      "goals": "Goals",
+      "assists": "Assists",
+      "share": "Share of goals",
+      "prepare": "What to prepare",
+      "because": {
+        "strength": "Because they are strong in: {{metric}}",
+        "weakness": "Because they are weak in: {{metric}}"
+      },
+      "save": "Save as opponent",
+      "limits": "The league only lists each opponent’s leading players, so the top five of each team are compared. A percentile of 100 is the best in the competition.",
+      "metrics": {
+        "attack_per_game": "Goals and assists per game",
+        "shots_per_game": "Shots per game",
+        "conversion": "Goals per shot",
+        "accuracy": "Shots on target",
+        "goal_concentration": "Reliance on one scorer",
+        "conceded_per_game": "Goals conceded per game",
+        "save_pct": "Goalkeeper saves",
+        "cards_per_game": "Cards per game"
+      },
+      "advice": {
+        "strength": {
+          "attack_per_game": "Close the space near the box: they create more than most.",
+          "shots_per_game": "They shoot a lot: block shots and prevent second balls.",
+          "conversion": "They need few chances: do not give up clean shots.",
+          "accuracy": "They hit the target: close the shooter down.",
+          "goal_concentration": "Goals are spread out: marking one player is not enough.",
+          "conceded_per_game": "They concede little: patience and possession are needed.",
+          "save_pct": "Their keeper saves a lot: look for clear, close shots.",
+          "cards_per_game": "They are disciplined: expect no gifts."
+        },
+        "weakness": {
+          "attack_per_game": "They struggle to create. Press high so they cannot settle.",
+          "shots_per_game": "They shoot rarely: you can push up.",
+          "conversion": "They miss a lot: push them into long shots.",
+          "accuracy": "Poor accuracy, especially when pressed.",
+          "goal_concentration": "They rely on one player: shut them down.",
+          "conceded_per_game": "They concede often: look to shoot.",
+          "save_pct": "Their keeper saves little: shoot more.",
+          "cards_per_game": "They foul: prepare set pieces."
+        }
+      }
+    },
+    "physical": {
+      "tab": "Physical performance",
+      "tabRisk": "Risk and goals",
+      "zoneFilter": "Load zone",
+      "error": "Could not calculate the physical forecast",
+      "noGps": "This team has no GPS data",
+      "noGpsHelp": "Import GPS sessions to see each athlete’s forecast.",
+      "stale": "The latest GPS data is from {{date}} ({{days}} days ago). The forecast describes that moment, not today.",
+      "kpi": {
+        "athletes": "Athletes with data",
+        "high": "High load",
+        "caution": "Caution",
+        "low": "Low load"
+      },
+      "table": "Next session per athlete",
+      "tableHelp": "Expected values based on previous sessions. ACWR compares the last 7 days’ load with the usual load. Choose a name for details.",
+      "athlete": "Athlete",
+      "state": "Zone",
+      "trend": "Trend",
+      "targets": {
+        "player_load": "Player Load",
+        "distance_km": "Distance (km)",
+        "top_speed_kmh": "Top speed (km/h)"
+      },
+      "noRows": "No athletes in this zone.",
+      "chart": "Recent load for {{name}}",
+      "chartHelp": "The dashed line is what is expected next session.",
+      "expected": "Expected",
+      "scenarios": "If next week…",
+      "scenariosHelp": "Where the ACWR would land depending on the load you give.",
+      "noScenarios": "More history is needed to compare scenarios.",
+      "scenario": {
+        "reduce": "You reduce the load",
+        "maintain": "You keep the load",
+        "increase": "You increase the load"
+      },
+      "weeklyLoad": "{{value}} weekly Player Load",
+      "quality": "How reliable it is",
+      "qualityHelp": "Average error on sessions the model had not seen, compared with just using the athlete’s average.",
+      "fewSamples": "Too few sessions to evaluate ({{count}})",
+      "errors": "Model ±{{model}} · average ±{{average}}",
+      "method": {
+        "model": "The model is used.",
+        "average": "The average is used: the model does not beat it."
+      }
+    },
+    "plan": {
+      "title": "Training planning",
+      "subtitle": "The week up to the next match, with load adjusted to each athlete’s data",
+      "matchDate": "Match date",
+      "mainFocus": "Main focus",
+      "secondFocus": "Second focus",
+      "auto": "Automatic",
+      "loading": "Building the week…",
+      "error": "Could not create the plan",
+      "warnings": {
+        "no_gps": "This team has no GPS data: the plan shows the weekly split without loads or individual groups.",
+        "stale_gps": "The latest GPS data is from {{date}} ({{days}} days ago). It is too old to adjust load per athlete."
+      },
+      "focusSource": {
+        "selected": "Chosen focus: {{focuses}}.",
+        "default": "Default focus: {{focuses}}. Choose others or analyse your opponent to adjust them."
+      },
+      "types": {
+        "build": "Build-up day",
+        "strength": "Strength",
+        "endurance": "Endurance",
+        "speed": "Speed",
+        "activation": "Activation",
+        "match": "Match",
+        "recovery": "Recovery"
+      },
+      "share": "{{value}}% of match load",
+      "groupsTitle": "Athlete groups",
+      "groupsHelp": "Based on recent load (ACWR) and availability.",
+      "noAthletes": "There are no athletes in this team.",
+      "method": "The weekly split follows standard football conditioning practice; it is not learned by a model. Coaching and medical staff decide the final load.",
+      "groups": {
+        "unavailable": {
+          "name": "Unavailable",
+          "help": "Does not train with the group."
+        },
+        "reduced": {
+          "name": "Reduced load",
+          "help": "Coming off a very high load."
+        },
+        "controlled": {
+          "name": "Controlled load",
+          "help": "Monitor during the week."
+        },
+        "progressive": {
+          "name": "Gradual increase",
+          "help": "Coming off a low load: build up gradually."
+        },
+        "general": {
+          "name": "Main group",
+          "help": "Without recent GPS, load is not adjusted per athlete."
+        },
+        "full": {
+          "name": "Full load",
+          "help": "Trains as normal."
+        }
+      }
+    },
+    "tactical": {
+      "title": "AI tactical analysis",
+      "subtitle": "How each team played, read from your processed videos",
+      "loadingVideos": "Finding analysed videos…",
+      "error": "Could not read the match",
+      "noVideos": "No videos with team data",
+      "noVideosHelp": "Process a video in Analysis to get its tactical reading.",
+      "goVideos": "Go to Analysis",
+      "video": "Video",
+      "reading": "Reading the match…",
+      "geometry": {
+        "approximate": "The pitch lines were not recognised: metres are approximate and formation is not estimated.",
+        "unusable": "Distances in this video are not reliable, so no measurements in metres are shown."
+      },
+      "mixedTeams": "The video did not allow the two teams to be told apart by shirt colour. Team readings are not shown.",
+      "team": "Team {{n}}",
+      "sample": "{{passes}} passes, {{turnovers}} turnovers and {{shots}} shots detected",
+      "noReadings": "There is not enough data to say anything about this team.",
+      "notMeasured": "Not measured in this video: {{list}}.",
+      "missing": {
+        "shape": "block shape",
+        "defensive_line": "defensive line",
+        "possession": "possession and passing",
+        "shots": "shots",
+        "formation": "formation"
+      },
+      "train": "Train {{focus}}",
+      "report": "Tactical report",
+      "reportHelp": "AI writes a summary using only the readings above.",
+      "generate": "Generate report",
+      "readings": {
+        "width_narrow": {
+          "name": "Narrow width",
+          "text": "Plays inside and leaves the wings free."
+        },
+        "width_medium": {
+          "name": "Medium width",
+          "text": "Uses the width without stretching."
+        },
+        "width_wide": {
+          "name": "Wide",
+          "text": "Opens the pitch with players on both wings."
+        },
+        "block_compact": {
+          "name": "Compact block",
+          "text": "Short distance between defence and attack."
+        },
+        "block_medium": {
+          "name": "Medium block",
+          "text": "Normal distance between lines."
+        },
+        "block_stretched": {
+          "name": "Stretched block",
+          "text": "There is space between the lines for the opponent."
+        },
+        "line_low": {
+          "name": "Low line",
+          "text": "Defends close to its own box."
+        },
+        "line_medium": {
+          "name": "Medium line",
+          "text": "Defends at medium height."
+        },
+        "line_high": {
+          "name": "High line",
+          "text": "Leaves space in behind."
+        },
+        "possession_low": {
+          "name": "Low possession",
+          "text": "Spends most of the time without the ball."
+        },
+        "possession_even": {
+          "name": "Even possession",
+          "text": "Shares the ball with the opponent."
+        },
+        "possession_high": {
+          "name": "High possession",
+          "text": "Dominates the ball."
+        },
+        "turnovers_low": {
+          "name": "Few turnovers",
+          "text": "Looks after the ball well."
+        },
+        "turnovers_medium": {
+          "name": "Average turnovers",
+          "text": "Loses the ball at a normal rate."
+        },
+        "turnovers_high": {
+          "name": "Many turnovers",
+          "text": "Gives the ball away easily."
+        },
+        "hub_dependent": {
+          "name": "Relies on one player",
+          "text": "Much of the passing goes through one person."
+        },
+        "hub_shared": {
+          "name": "Shared passing",
+          "text": "Passing is spread across several players."
+        },
+        "shooting_good": {
+          "name": "Good shooting",
+          "text": "A good share of shots are on target."
+        },
+        "shooting_poor": {
+          "name": "Poor shooting",
+          "text": "Few shots are on target."
+        }
+      }
+    }
+  }
+}
